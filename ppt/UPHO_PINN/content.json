@@ -1,0 +1,166 @@
+{
+  "draft": "../UPHO_PINN_10min_draft.md",
+  "presenter": "鄭兆崴",
+  "advisors": "嚴健彰老師（輔仁大學數學系）\n林哲民老師（國立臺灣科技大學材料科學與工程系）",
+  "assets": {
+    "crystals": "../crystal_structures.png",
+    "chain": "../assets/acoustic-chain.png",
+    "dispersion": "../assets/dispersion-chart.png",
+    "ordered": "../../examples/00.L12_Cu3Au/png/sf_gamma.png",
+    "disordered": "../../examples/01.A1_Cu0.75Au0.25/png/sf_gamma.png",
+    "pinn": "../assets/PINN/result.png"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "從聲子展開到物理約束學習",
+      "seconds": 30,
+      "subtitle": "UPHO 復現、頻譜觀察與 PINN 研究構想"
+    },
+    {
+      "layout": "motivation",
+      "title": "為什麼先從計算認識材料？",
+      "seconds": 60,
+      "lead": "候選材料很多，逐一製作與量測需要成本。",
+      "steps": [
+        [
+          "材料候選",
+          "成分與原子排列"
+        ],
+        [
+          "計算分析",
+          "觀察振動特徵"
+        ],
+        [
+          "實驗驗證",
+          "檢驗值得研究的候選"
+        ]
+      ],
+      "body": [
+        "不同成分與排列，可能帶來不同材料性質。",
+        "希望從計算取得線索，協助縮小候選範圍。"
+      ],
+      "takeaway": "計算協助決定先研究哪些候選；篩選效益仍需驗證。"
+    },
+    {
+      "layout": "basics",
+      "title": "晶體結構與聲子頻譜：我們看什麼？",
+      "seconds": 75,
+      "labels": [
+        "晶體結構：原子如何排列",
+        "振動與頻譜：頻率、波向量與權重"
+      ],
+      "captions": [
+        "現有結構圖中央為 FCC；\n本次為 FCC 相關 Cu–Au 系統。",
+        "雙原子鏈與色散為教學示意，\n並非 Cu–Au 計算結果。"
+      ],
+      "body": [
+        "第一性原理計算：從微觀物理出發，提供晶格動力學所需資訊。",
+        "UPHO 再分析超晶胞振動；單張頻譜不足以判定材料的所有性能。"
+      ]
+    },
+    {
+      "layout": "workflow",
+      "title": "UPHO：把複雜振動轉成可比較的資訊",
+      "seconds": 90,
+      "steps": [
+        [
+          "結構與力常數",
+          "上游計算／既有資料"
+        ],
+        [
+          "振動頻率與模態",
+          "求解晶格動力學"
+        ],
+        [
+          "投影與聲子展開",
+          "計算參考原胞權重"
+        ],
+        [
+          "展開聲子頻譜",
+          "呈現頻率與權重"
+        ]
+      ],
+      "takeaway": "把超晶胞振動資訊表示在選定的原胞波向量空間中。",
+      "body": "UPHO 不直接生成未知力常數，也不取代第一性原理計算。",
+      "equation": "D(q)eⱼ(q) = ωⱼ²(q)eⱼ(q)",
+      "relation": "D 為動力矩陣，eⱼ 為模態特徵向量；特徵值為角頻率平方 ωⱼ²。",
+      "units": "頻譜圖標示 f（THz）；公式使用角頻率 ω = 2πf。"
+    },
+    {
+      "layout": "cases",
+      "title": "我完成的兩組 Cu–Au 復現",
+      "seconds": 75,
+      "table": [
+        [
+          "案例",
+          "結構描述",
+          "主要觀察"
+        ],
+        [
+          "Cu₃Au（L1₂）",
+          "有序、以 FCC 為基礎",
+          "較容易追蹤頻譜特徵"
+        ],
+        [
+          "Cu₀.₇₅Au₀.₂₅（A1）",
+          "無序超晶胞、FCC 母晶格",
+          "訊號較分散、頻譜更複雜"
+        ]
+      ],
+      "labels": [
+        "有序 Cu₃Au",
+        "無序 Cu₀.₇₅Au₀.₂₅"
+      ],
+      "takeaway": "已完成範例復現與頻譜輸出；尚未驗證新材料性能或整合 PINN。"
+    },
+    {
+      "layout": "spectrum",
+      "title": "無序頻譜：仍可辨認部分連續特徵",
+      "seconds": 90,
+      "body": [
+        "訊號分散、展寬，輪廓較複雜。",
+        "部分區域仍有連續的高強度輪廓。",
+        "亮線不一定各自對應獨立聲子分支。"
+      ],
+      "takeaway": "Gamma 顯示增強（γ = 0.35）改變視覺呈現，不代表物理精度提升。"
+    },
+    {
+      "layout": "pinn",
+      "title": "從 PINN 彈簧實驗產生的聯想",
+      "seconds": 90,
+      "columns": [
+        [
+          "以方程殘差約束預測",
+          "將預測 û 代入微分方程，配合資料誤差，最小化殘差平方。"
+        ],
+        [
+          "概念連結",
+          "少量資料加上物理知識，能否幫助重建合理的連續特徵？"
+        ],
+        [
+          "問題尚不相同",
+          "彈簧是位移對時間；聲子譜涉及波向量、頻率、多模態與權重。"
+        ]
+      ],
+      "definition": "PINN：Physics-Informed Neural Network",
+      "equation": "m u″(t) + c u′(t) + k u(t) = 0"
+    },
+    {
+      "layout": "conclusion",
+      "title": "從復現到研究構想：我學到了什麼？",
+      "seconds": 90,
+      "left": [
+        "復現兩組 Cu–Au 的 UPHO 範例。",
+        "了解展開頻譜流程與初步圖像特徵。"
+      ],
+      "right": [
+        "稀疏 q 重建：比較插值、NN、PINN／PIKAN。",
+        "以未取樣資料檢驗誤差。"
+      ],
+      "takeaway": "跨領域研究：先確認問題與資料，再驗證方法是否真的有幫助。",
+      "equation": "ℒphysics = ‖D(q)êⱼ(q) − ω̂ⱼ²(q)êⱼ(q)‖₂²",
+      "caveat": "候選損失尚未實作驗證，需要 D(q) 資訊與特徵向量正規化。\n完整矩陣已知時，應優先直接求解特徵值問題。"
+    }
+  ]
+}

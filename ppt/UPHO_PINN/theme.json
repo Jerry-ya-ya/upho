@@ -1,0 +1,17 @@
+{
+  "font": "Microsoft JhengHei",
+  "width": 13.333333,
+  "height": 7.5,
+  "title_pt": 32,
+  "body_pt": 21,
+  "small_pt": 18,
+  "colors": {
+    "text": "30343B",
+    "navy": "17385B",
+    "teal": "087F8C",
+    "muted": "5D6873",
+    "line": "D8E1E8",
+    "pale": "EDF5F7",
+    "white": "FFFFFF"
+  }
+}
