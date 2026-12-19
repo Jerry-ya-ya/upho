@@ -1,3 +1,6 @@
 .build/
 *.pptx
 *.pdf
+
+# Local laboratory source images
+/assets/lab/

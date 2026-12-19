@@ -8,14 +8,19 @@
     "dispersion": "../assets/dispersion-chart.png",
     "ordered": "../../examples/00.L12_Cu3Au/png/sf_gamma.png",
     "disordered": "../../examples/01.A1_Cu0.75Au0.25/png/sf_gamma.png",
-    "pinn": "../assets/PINN/result.png"
+    "pinn": "../assets/PINN/result.png",
+    "lab_steps": "../assets/lab/ceramic_step.jpg",
+    "lab_parameters": "../assets/lab/ceramic_variants.jpg",
+    "acoustic_sim": "../assets/sim/Cu3Au_k90_n10_AcousticMode.gif",
+    "optical_sim": "../assets/sim/Cu3Au_k93_n1_OpticalMode.gif"
   },
   "slides": [
     {
       "layout": "cover",
       "title": "從聲子展開到物理約束學習",
       "seconds": 30,
-      "subtitle": "UPHO 復現、頻譜觀察與 PINN 研究構想"
+      "subtitle": "UPHO 復現與頻譜觀察，PINN 初步測試與比對",
+      "expanded_name": "UPHO — Unfolding for phonon"
     },
     {
       "layout": "motivation",
@@ -48,7 +53,7 @@
       "seconds": 75,
       "labels": [
         "晶體結構：原子如何排列",
-        "振動與頻譜：頻率、波向量與權重"
+        "色散圖的模態對應原子振動"
       ],
       "captions": [
         "現有結構圖中央為 FCC；\n本次為 FCC 相關 Cu–Au 系統。",
@@ -57,7 +62,8 @@
       "body": [
         "第一性原理計算：從微觀物理出發，提供晶格動力學所需資訊。",
         "UPHO 再分析超晶胞振動；單張頻譜不足以判定材料的所有性能。"
-      ]
+      ],
+      "source": "https://henriquemiranda.github.io/phononwebsite/"
     },
     {
       "layout": "workflow",
@@ -84,12 +90,13 @@
       "takeaway": "把超晶胞振動資訊表示在選定的原胞波向量空間中。",
       "body": "UPHO 不直接生成未知力常數，也不取代第一性原理計算。",
       "equation": "D(q)eⱼ(q) = ωⱼ²(q)eⱼ(q)",
-      "relation": "D 為動力矩陣，eⱼ 為模態特徵向量；特徵值為角頻率平方 ωⱼ²。",
-      "units": "頻譜圖標示 f（THz）；公式使用角頻率 ω = 2πf。"
+      "relation": "D 為動態矩陣，eⱼ 為模態特徵向量；特徵值為角頻率平方 ωⱼ²。",
+      "units": "頻譜圖標示 f（THz）；公式使用角頻率 ω = 2πf。",
+      "wavevector": "波向量 q 描述振動相位沿哪個方向變化，以及每單位距離變化多少。"
     },
     {
       "layout": "cases",
-      "title": "我完成的兩組 Cu–Au 復現",
+      "title": "兩組 Cu–Au 復現",
       "seconds": 75,
       "table": [
         [
@@ -127,7 +134,7 @@
     },
     {
       "layout": "pinn",
-      "title": "從 PINN 彈簧實驗產生的聯想",
+      "title": "用 PINN 從位移反推彈簧係數",
       "seconds": 90,
       "columns": [
         [
@@ -135,8 +142,8 @@
           "將預測 û 代入微分方程，配合資料誤差，最小化殘差平方。"
         ],
         [
-          "概念連結",
-          "少量資料加上物理知識，能否幫助重建合理的連續特徵？"
+          "初步測試與比對",
+          "比較彈簧係數與阻尼係數的設定值和估計值。"
         ],
         [
           "問題尚不相同",
@@ -144,23 +151,51 @@
         ]
       ],
       "definition": "PINN：Physics-Informed Neural Network",
-      "equation": "m u″(t) + c u′(t) + k u(t) = 0"
+      "equation": "m u″(t) + c u′(t) + k u(t) = 0",
+      "training": [
+        "初始位移 u(0) = 1，初始速度 u′(0) = 0，質量 m = 1。",
+        "彈簧係數 k 的設定值為 4，估計值為 4.008。阻尼係數 c 的設定值為 0.3，估計值為 0.297。"
+      ]
     },
     {
       "layout": "conclusion",
-      "title": "從復現到研究構想：我學到了什麼？",
+      "title": "從 UPHO 復現到 PINN 初步測試與比對",
       "seconds": 90,
       "left": [
         "復現兩組 Cu–Au 的 UPHO 範例。",
         "了解展開頻譜流程與初步圖像特徵。"
       ],
       "right": [
-        "稀疏 q 重建：比較插值、NN、PINN／PIKAN。",
-        "以未取樣資料檢驗誤差。"
+        "重建有序 Cu₃Au 的一段縱向聲學分支。",
+        "比對樣條插值、MLP 與 PINN。"
       ],
-      "takeaway": "跨領域研究：先確認問題與資料，再驗證方法是否真的有幫助。",
-      "equation": "ℒphysics = ‖D(q)êⱼ(q) − ω̂ⱼ²(q)êⱼ(q)‖₂²",
-      "caveat": "候選損失尚未實作驗證，需要 D(q) 資訊與特徵向量正規化。\n完整矩陣已知時，應優先直接求解特徵值問題。"
+      "takeaway": "在這段分支上，只知道 2 或 3 個位置的模態時，PINN 的誤差最低。",
+      "equation": "ℒphysics = ‖D(q)êⱼ(q) − λ̂ⱼ(q)êⱼ(q)‖₂²",
+      "caveat": "模型先預測振動模態，再用瑞利商計算特徵值。\n訓練時以方程殘差約束預測，計算頻率時仍需各點的動態矩陣 D(q)。",
+      "right_title": "PINN 初步測試與比對"
+    },
+    {
+      "layout": "references",
+      "title": "Reference",
+      "seconds": 0,
+      "items": [
+        [
+          "Henrique Miranda — Phonon Visualization",
+          "聲子模態視覺化與動畫工具",
+          "https://henriquemiranda.github.io/phononwebsite/"
+        ],
+        [
+          "杜繼舜陶瓷實驗室",
+          "陶瓷製程與儲能量測參數圖片",
+          ""
+        ],
+        [
+          "Phonopy / PINN 方法參考",
+          "動力矩陣、模態與物理方程殘差",
+          "https://phonopy.github.io/phonopy/formulation.html\nhttps://github.com/maziarraissi/PINNs"
+        ]
+      ]
     }
-  ]
+  ],
+  "affiliation": "輔仁大學數學系資訊數學組三年級"
 }

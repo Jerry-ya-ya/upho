@@ -1,0 +1,9 @@
+{
+  "iterations": 3000,
+  "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+  "loss": 1.3358466776229046e-09,
+  "test_rmse_THz": 1.7492338930574617e-07,
+  "test_max_abs_THz": 5.046925326546159e-07,
+  "test_min_MAC": 0.9999984912729893,
+  "test_max_relative_residual": 6.646137981855226e-05
+}

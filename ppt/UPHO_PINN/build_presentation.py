@@ -12,7 +12,7 @@ def build():
     theme=json.loads((ROOT/'theme.json').read_text(encoding='utf-8'))
     draft=(ROOT/content['draft']).read_text(encoding='utf-8')
     notes=re.findall(r'<!--\s*([\s\S]*?)\s*-->',draft)
-    assert len(notes)==len(content['slides'])==8,'Exactly eight notes and slides required'
+    assert len(notes)==len(content['slides'])==9,'Exactly nine notes and slides required'
     assert sum(s['seconds'] for s in content['slides'])==600
     prs=Presentation();prs.slide_width=Inches(theme['width']);prs.slide_height=Inches(theme['height'])
     prs.core_properties.title='從聲子展開到物理約束學習';prs.core_properties.author=content['presenter']
@@ -22,7 +22,7 @@ def build():
         seconds=item['seconds']
         slide.notes_slide.notes_text_frame.text=notes[i]+f'\n\n簡報建議配時：{seconds} 秒（總計 600 秒）。'
     output=ROOT/'UPHO_PINN_Presentation.pptx';prs.save(output)
-    check=Presentation(output);assert len(check.slides)==8
+    check=Presentation(output);assert len(check.slides)==9
     issues=[]
     for i,slide in enumerate(check.slides):
         assert slide.notes_slide.notes_text_frame.text.startswith(notes[i]),f'Notes changed: {i+1}'
@@ -52,9 +52,13 @@ def build():
     with zipfile.ZipFile(output) as package:
         media=[package.read(n) for n in package.namelist() if n.startswith('ppt/media/')]
         assert all(path.read_bytes() in media for path in layouts.assets_used.values()),'Original image bytes must remain intact'
-    report={'slides':8,'duration_seconds':600,'notes_preserved':True,'aspect_ratio':'16:9','font':theme['font'],'assets':assets,'missing_assets':layouts.missing,'geometry_and_text_issues':issues,'rendering':'Run render_preview.mjs and inspect preview/ before delivery.'}
+    report={'slides':9,'duration_seconds':600,'notes_preserved':True,'aspect_ratio':'16:9','font':theme['font'],'assets':assets,'missing_assets':layouts.missing,'geometry_and_text_issues':issues,'rendering':'Run render_preview.mjs and inspect preview/ before delivery.'}
+    from append_la import append
+    append()
+    report['slides']=11
+    report['appendix']='Mode 3 and ablation, slides 9-10, outside the main talk'
     (ROOT/'quality_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(f'Built {len(prs.slides)} slides; {len(issues)} QC issues; {len(layouts.missing)} missing assets.')
+    print(f'Built 11 slides; {len(issues)} QC issues; {len(layouts.missing)} missing assets.')
     for issue in issues:print(issue)
     if issues:raise SystemExit(1)
     return output

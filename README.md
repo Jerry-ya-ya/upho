@@ -140,3 +140,9 @@ For high entropy alloy works, you can also consider
     Fritz Körmann, Yuji Ikeda, Blazej Grabowski, and Marcel H. F. Sluiter,
     Npj Comput. Mater. **3**, 1 (2017).
     https://www.nature.com/articles/s41524-017-0037-8
+
+## Phonopy eigenvector example
+
+[Example 3: ordered Cu3Au eigenvectors](examples/02.L12_Cu3Au_eigenvectors/README.md) exports `band.yaml` with complex eigenvectors from the first example inputs, with a reproducible configuration and full-mode validation.
+
+[Example 4: disordered Cu0.75Au0.25 eigenvectors](examples/03.A1_Cu0.75Au0.25_eigenvectors/README.md) preserves the second example path and exports all 324 modes per q point; its large YAML output is generated locally and Git-ignored.

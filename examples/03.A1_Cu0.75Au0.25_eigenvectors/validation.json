@@ -1,0 +1,14 @@
+{
+  "phonopy_version": "2.48.0",
+  "qpoints": 306,
+  "modes_per_qpoint": 324,
+  "total_modes": 99144,
+  "eigenvector_shape_per_mode": [
+    108,
+    3,
+    2
+  ],
+  "max_orthogonality_error": 2.5313085002470477e-14,
+  "max_relative_eigenproblem_residual": 1.2181509641327211e-11,
+  "minimum_signed_frequency_THz": -0.0002010345
+}

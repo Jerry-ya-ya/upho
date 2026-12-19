@@ -9,11 +9,11 @@ if(!runtime)throw Error('Set ARTIFACT_NODE_MODULES to the bundled node_modules p
 process.env.RUNTIME_NODE_MODULES??=runtime;
 const {PresentationFile,FileBlob}=await import(pathToFileURL(path.join(runtime,'@oai/artifact-tool/dist/artifact_tool.mjs')).href);
 const deck=await PresentationFile.importPptx(await FileBlob.load(path.join(root,'UPHO_PINN_Presentation.pptx')));
-if(deck.slides.items.length!==8)throw Error('Expected 8 rendered slides');
+if(deck.slides.items.length!==11)throw Error('Expected 11 rendered slides');
 await fs.mkdir(path.join(root,'preview'),{recursive:true});
 for(const [i,slide] of deck.slides.items.entries()){
  const png=await deck.export({slide,format:'png',scale:2});
  await fs.writeFile(path.join(root,'preview',`slide-${String(i+1).padStart(2,'0')}.png`),new Uint8Array(await png.arrayBuffer()));
 }
 execFileSync(process.env.ARTIFACT_PYTHON||'python',[path.join(root,'export_pdf.py')],{stdio:'inherit'});
-console.log('Rendered 8 previews from PPTX and exported PDF.');
+console.log('Rendered 11 previews from PPTX and exported PDF.');

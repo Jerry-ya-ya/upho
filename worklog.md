@@ -41,3 +41,8 @@
 - Arrange synchronized phonon displacement curves in six A/B columns above horizontal atom chains, adapt GIF capture, and add a bilingual wave-vector guide with a slider-linked Brillouin-zone diagram and high-symmetry point explanations.
 
 - Update the v007 presentation and manuscripts with synchronized combined and separate phonon GIFs, capture tools, crystal and wave-vector explanations, revised flowchart references, and a verified homepage QR code with matching PPT/PDF archives.
+
+## 2026/11/30
+
+- Add an eight-slide UPHO-PINN presentation workflow with a Markdown draft and outline, original spring-response artwork, editable equations and layouts, detailed physics assumptions in speaker notes, and validated PPTX, PDF, and preview exports.
+

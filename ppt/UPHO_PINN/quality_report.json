@@ -1,21 +1,29 @@
 {
-  "slides": 8,
+  "slides": 11,
   "duration_seconds": 600,
   "notes_preserved": true,
   "aspect_ratio": "16:9",
   "font": "Microsoft JhengHei",
   "assets": {
+    "lab_steps": {
+      "path": "upho\\ppt\\assets\\lab\\ceramic_step.jpg",
+      "sha256": "910dd8eff93312dc5094c5ea980dbee66a36cf915ab6cbccf6b980080a57c764"
+    },
+    "lab_parameters": {
+      "path": "upho\\ppt\\assets\\lab\\ceramic_variants.jpg",
+      "sha256": "e3098a72314a6f3f83f09a39affd7fb90c03ed56ae85e802ba599e04f409c778"
+    },
     "crystals": {
       "path": "upho\\ppt\\crystal_structures.png",
       "sha256": "2b93c74bc9828173d91cee0b8bcfdb54da96afd8db63af89f3b78864f08e918d"
     },
-    "chain": {
-      "path": "upho\\ppt\\assets\\acoustic-chain.png",
-      "sha256": "1a6f672b5f4e72a77016938d5433e74188f39a4ed5c968578c0a83f9a07b5ed0"
+    "acoustic_sim": {
+      "path": "upho\\ppt\\assets\\sim\\Cu3Au_k90_n10_AcousticMode.gif",
+      "sha256": "c5277a09bc7227736bfaf9004fed71064de5f4bacc78050b81f9e567e0b2e476"
     },
-    "dispersion": {
-      "path": "upho\\ppt\\assets\\dispersion-chart.png",
-      "sha256": "acfe9b78e78e238bc486ab5995117e6ea7980f54d58c6587cfba1722f36c9362"
+    "optical_sim": {
+      "path": "upho\\ppt\\assets\\sim\\Cu3Au_k93_n1_OpticalMode.gif",
+      "sha256": "525e729d04d445da235b5cef669ee51cec77f84ac47a5a30aa0f6b868f23579c"
     },
     "ordered": {
       "path": "upho\\examples\\00.L12_Cu3Au\\png\\sf_gamma.png",
@@ -27,16 +35,11 @@
     },
     "pinn": {
       "path": "upho\\ppt\\assets\\PINN\\result.png",
-      "sha256": "cd8246185a20f4d2150c66ada4e225c3f0fdf18c2b699132e98328da3f3a974e"
+      "sha256": "6eb827cc3aaba079927718aabc91a5641bed2379f242b2c523ec00e19a07ffb0"
     }
   },
   "missing_assets": [],
   "geometry_and_text_issues": [],
-  "rendering": "Rendered actual PPTX; visually inspected slides 1, 3, 4, 7, 8. No clipping, overlap or image distortion observed.",
-  "unchanged_slides_verified": [
-    2,
-    5,
-    6
-  ],
-  "unchanged_verification": "Exact slide XML and rendered pixel equality against pre-edit backup"
+  "rendering": "Run render_preview.mjs and inspect preview/ before delivery.",
+  "appendix": "Mode 3 and ablation, slides 9-10, outside the main talk"
 }

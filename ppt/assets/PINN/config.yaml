@@ -1,0 +1,45 @@
+experiment:
+  name: spring_staged_12000
+  problem: spring
+  seed: 42
+model:
+  type: pinn
+  hidden_dim: 64
+  hidden_layers: 4
+  activation: tanh
+  initial_k: 1.0
+  initial_c: 1.0
+physics:
+  mass: 1.0
+ground_truth:
+  k: 4.0
+  c: 0.3
+initial_condition:
+  position: 1.0
+  velocity: 0.0
+domain:
+  t_min: 0.0
+  t_max: 10.0
+  evaluation_max: 20.0
+data:
+  num_observations: 50
+  noise_std: 0.02
+training:
+  epochs: 12000
+  learning_rate: 0.001
+  learning_rate_steps:
+  - epoch: 3001
+    learning_rate: 0.0007
+  - epoch: 7001
+    learning_rate: 0.0003
+  collocation_points: 1000
+loss:
+  data_weight: 1.0
+  physics_weight: 1.0
+  initial_condition_weight: 1.0
+evaluation:
+  points: 2001
+output:
+  root: outputs
+  save_checkpoint: true
+  save_metrics: true
